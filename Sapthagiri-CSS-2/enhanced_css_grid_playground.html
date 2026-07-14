@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enhanced CSS Grid Playground</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--accent:#2563eb}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg)}
+header{background:var(--accent);color:#fff;padding:16px;text-align:center}
+.container{display:grid;grid-template-columns:330px 1fr;gap:16px;padding:16px}
+.panel,.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+label{display:block;font-weight:bold;margin-top:10px}
+select,input,button{width:100%;padding:8px;margin-top:4px}
+button{cursor:pointer}
+.gridwrap{height:560px;border:2px dashed #aaa;display:flex;justify-content:center;align-items:center;overflow:auto}
+.grid{display:grid;width:720px;height:420px;border:2px solid #222;background:#fafafa;transition:.25s}
+.item{display:flex;justify-content:center;align-items:center;color:#fff;font-weight:bold;font-size:22px;border:2px solid #fff}
+.item:nth-child(1){background:#2563eb}.item:nth-child(2){background:#16a34a}.item:nth-child(3){background:#ea580c}
+.item:nth-child(4){background:#dc2626}.item:nth-child(5){background:#7c3aed}.item:nth-child(6){background:#0891b2}
+.item:nth-child(7){background:#ca8a04}.item:nth-child(8){background:#db2777}.item:nth-child(9){background:#475569}
+pre{background:#111827;color:#d1fae5;padding:10px;border-radius:8px;white-space:pre-wrap}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+@media(max-width:900px){.container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Enhanced CSS Grid Playground</h1></header>
+<div class="container">
+<div class="panel">
+<label>Columns</label>
+<select id="cols">
+<option>1fr 1fr 1fr</option>
+<option>2fr 1fr 1fr</option>
+<option>repeat(3,1fr)</option>
+<option>repeat(4,1fr)</option>
+<option>repeat(auto-fit,minmax(120px,1fr))</option>
+<option>repeat(auto-fill,minmax(120px,1fr))</option>
+</select>
+
+<label>Rows</label>
+<select id="rows">
+<option>1fr 1fr 1fr</option>
+<option>120px 120px 120px</option>
+<option>100px 150px 200px</option>
+<option>auto auto auto</option>
+</select>
+
+<label>Gap</label>
+<input id="gap" type="range" min="0" max="40" value="10">
+
+<label>justify-items</label>
+<select id="ji"><option>stretch</option><option>start</option><option>center</option><option>end</option></select>
+
+<label>align-items</label>
+<select id="ai"><option>stretch</option><option>start</option><option>center</option><option>end</option></select>
+
+<label>justify-content</label>
+<select id="jc"><option>start</option><option>center</option><option>end</option><option>space-between</option><option>space-evenly</option></select>
+
+<label>align-content</label>
+<select id="ac"><option>start</option><option>center</option><option>end</option><option>space-between</option><option>space-evenly</option></select>
+
+<label>grid-auto-flow</label>
+<select id="flow"><option>row</option><option>column</option><option>row dense</option><option>column dense</option></select>
+
+<button id="spanBtn">Toggle Span Item 1</button>
+<button id="areasBtn">Toggle Template Areas</button>
+<button id="randomBtn">Randomize</button>
+<button id="resetBtn">Reset</button>
+
+<div class="examples">
+<button class="preset" data-p="basic">Basic</button>
+<button class="preset" data-p="sidebar">Sidebar</button>
+<button class="preset" data-p="bento">Bento</button>
+<button class="preset" data-p="gallery">Gallery</button>
+</div>
+</div>
+
+<div>
+<div class="card">
+<div class="gridwrap">
+<div id="grid" class="grid">
+<div class="item a">1</div><div class="item b">2</div><div class="item c">3</div>
+<div class="item d">4</div><div class="item e">5</div><div class="item f">6</div>
+<div class="item g">7</div><div class="item h">8</div><div class="item i">9</div>
+</div>
+</div>
+</div>
+<div class="card">
+<h3>Generated CSS</h3>
+<pre id="out"></pre>
+</div>
+</div>
+</div>
+
+<script>
+const g=grid,out=document.getElementById('out');
+let span=false,areas=false;
+function update(){
+g.style.gridTemplateColumns=cols.value;
+g.style.gridTemplateRows=rows.value;
+g.style.gap=gap.value+'px';
+g.style.justifyItems=ji.value;
+g.style.alignItems=ai.value;
+g.style.justifyContent=jc.value;
+g.style.alignContent=ac.value;
+g.style.gridAutoFlow=flow.value;
+out.textContent=`display:grid;
+grid-template-columns:${cols.value};
+grid-template-rows:${rows.value};
+gap:${gap.value}px;
+justify-items:${ji.value};
+align-items:${ai.value};
+justify-content:${jc.value};
+align-content:${ac.value};
+grid-auto-flow:${flow.value};`;
+}
+[cols,rows,gap,ji,ai,jc,ac,flow].forEach(e=>e.oninput=update);
+
+spanBtn.onclick=()=>{
+span=!span;
+let a=g.children[0];
+if(span){a.style.gridColumn='1/3';a.style.gridRow='1/3';}
+else{a.style.gridColumn='';a.style.gridRow='';}
+};
+
+areasBtn.onclick=()=>{
+areas=!areas;
+document.querySelectorAll('.item').forEach(x=>x.style.gridArea='');
+if(areas){
+g.style.gridTemplateColumns='repeat(3,1fr)';
+g.style.gridTemplateRows='repeat(3,1fr)';
+g.style.gridTemplateAreas='"a a b" "a a c" "d e f"';
+['a','b','c','d','e','f'].forEach((n,i)=>g.children[i].style.gridArea=n);
+}else{
+g.style.gridTemplateAreas='';
+}
+update();
+};
+
+randomBtn.onclick=()=>{
+cols.selectedIndex=Math.floor(Math.random()*cols.options.length);
+rows.selectedIndex=Math.floor(Math.random()*rows.options.length);
+ji.selectedIndex=Math.floor(Math.random()*ji.options.length);
+ai.selectedIndex=Math.floor(Math.random()*ai.options.length);
+jc.selectedIndex=Math.floor(Math.random()*jc.options.length);
+ac.selectedIndex=Math.floor(Math.random()*ac.options.length);
+flow.selectedIndex=Math.floor(Math.random()*flow.options.length);
+gap.value=Math.floor(Math.random()*41);
+update();
+};
+
+resetBtn.onclick=()=>{
+cols.selectedIndex=0;rows.selectedIndex=0;gap.value=10;
+ji.selectedIndex=0;ai.selectedIndex=0;jc.selectedIndex=0;ac.selectedIndex=0;flow.selectedIndex=0;
+span=false;areas=false;
+g.style.gridTemplateAreas='';
+[...g.children].forEach(c=>{c.style.gridArea='';c.style.gridColumn='';c.style.gridRow='';});
+update();
+};
+
+document.querySelectorAll('.preset').forEach(btn=>{
+btn.onclick=()=>{
+resetBtn.onclick();
+switch(btn.dataset.p){
+case 'sidebar':
+cols.value='200px 1fr 1fr';break;
+case 'bento':
+span=true;
+g.children[0].style.gridColumn='1/3';
+g.children[0].style.gridRow='1/3';
+break;
+case 'gallery':
+cols.value='repeat(auto-fit,minmax(120px,1fr))';
+break;
+}
+update();
+};
+});
+update();
+</script>
+</body></html>
