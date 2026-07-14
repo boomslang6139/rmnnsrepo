@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Gravitas+One&display=swap');
+
+
+
+body{
+    display: inline-block;
+}
+
+
+
+p.paragraph
+
+/* class specifier - Mid Level Priority*/
+    {
+    /* Colour*/
+    color: rgb(128, 255, 0);
+
+    /* Width and Height*/
+    width: 100%;
+    max-width: 200px;
+    /* height: 70vh; - Not a Good Practice*/
+
+
+    /* Colour*/
+    background-color: blueviolet;
+
+    /* Padding - Space between the container and text content */
+    padding: 10px;
+
+    /* Font formatting*/
+    font-family: geist pixel, sans-serif;
+    font-size: medium;
+    font-weight: bolder;
+
+    /* Border formatting*/
+    border-radius: 2%;
+    border: 5px solid rgb(3, 82, 83);
+    /*Shorthand border formatting*/
+
+    margin-top: 33px;
+}
+
+p
+
+/*Generic specifier - Lesser priority than class and ID counterparts*/
+    {
+    color: blue;
+    /*!important - avoids the priority order and applies the style forcefully*/
+
+
+}
+
+#paragraph-2
+
+/*ID Specifier - Highest priority*/
+    {
+    background-color: rgb(226, 153, 43);
+    color: beige;
+    padding: 5px;
+    border-radius: 2px;
+}
+
+
+
+
+.paragraph.red-and-black
+/* Subclass specifier - Brings required changes to an already existing class that has an additional subclass name. */
+
+    {
+    color: rgb(255, 0, 0);
+    border-color: black;
+    background-color: black;
+    margin-top: 10px;
+    position: static;
+}
+
+
+/* Normal Priority order:
+   1. ID Specifier
+   3. Subclass Specifier
+   3. Class Specifier
+   4. Generic Specifier   
+*/
+
+
+
+/* BOX MODEL */
+
+.box {
+    width: 200px;
+    border: 8px solid red;
+
+    /* Padding */
+    padding: 12px 12px 12px 12px;
+    /*Order - Top->Right->Bottom->Left */
+
+    /*Margin*/
+    margin: 16px;
+    /*Here, 16px becomes the default magin size on all sides*/
+
+    /*Box Sizing*/
+    box-sizing: border-box;
+}
+
+
+/*DISPLAY PROPERTIES
+
+  - Display elements, by default take up 100% of width of the webpage while, Inline elementstake up only what's required*/
+
+/* POSITION PROPERTIES
+
+ - Position of elements are static by default. By changing the display attribute to "relative", they can be moved anywhere around the page
+ - "absolute" positioning makes the element immune to the flow of the page and makes it an independent entity*/
+
+.c1 {
+
+    position: absolute;
+    background-color: blueviolet;
+    padding: 10px;
+    top: 1375px;
+    left: 250px;
+    border-radius: 2px;
+}
+
+.parent {
+    background-color: red;
+    height: 170px;
+    position: relative;
+}
+
+/* Here, the child becomes the relative of the parent, only if the parent's position attribute is not static(relative is the most preferred one.) */
+.child {
+    position: absolute;
+    height: 64px;
+    width: 64px;
+    top: 0;
+    left: 0;
+    background-color: green;
+    margin: 0px;
+
+}
+
+.top-title {
+    position: fixed;
+    top: 0;
+    background-color: rgb(206, 28, 28);
+    width: 103%;
+    text-align: center;
+    margin: 0px -10px;
+}
+
+/* "sticky" positioning helps us to keep an element fixed in place after it reaches it's position in the page after scrolling */
+
+/* MEDIA QUERIES 
+
+ - Media Queries make the appearance of a website more adaptive by setting different attribute values for different constraints.
+ - Here, the font size changes adaptively by setting a condition where the font sizes of both the heading and paragraph decreases if the max width of the viewport gets below 480px(for smartphones)*/
+
+.head-med {
+    font-size: 48px;
+}
+
+.para-med {
+    font-size: 32px;
+}
+
+
+
+@media (max-width:480px) {
+    .head-med {
+        font-size: 32px;
+    }
+
+    .para-med {
+        font-size: 16px;
+    }
+}
+
+/*TRANSITIONS USING PSEUDO SELECTORS*/
+
+button {
+    transition: 300ms;
+}
+
+button:hover {
+    transition: 300ms;
+    background-color: red;
+    color: whitesmoke;
+    padding: 5px;
+}
+
+/* PSEUDO ELEMENTS
+ -They primarily preceed, succeed or overlap an element as it's copies. Yet, they have properties of their own. */
+.head-med::before {
+    content: "I am not ";
+    background-color: aqua;
+    margin-right: -2px;
+}
+
+/* CUSTOMIZED ANIMATION USING CSS KEYFRAMES */
+
+.arrow {
+    color: brown;
+    font-weight: bolder;
+    animation: pointer 1000ms infinite/*Creates the animation loop*/ alternate-reverse/*Makes the "going back to 0px" part smoother.*/;
+}
+
+
+
+@keyframes pointer {
+    0% {
+        transform: translateY(0px); /*Initial Position*/
+    }
+
+    100% {
+        transform: translateY(16px); /*Final Position*/
+    }
+}
+
+
+
+
+/* FLEXBOX DISPLAY IN CSS */
+.boxes{
+    display:flex ;
+    flex-direction: row-reverse;
+    justify-content:flex-start;
+    align-items:center;
+    height: 200px;
+    border:5px solid blueviolet
+}
+.box2{
+    width:20px;
+    height: 20px;
+    background-color: blue;
+    margin: 1px 2px;
+}
