@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Grid Playground</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7}
+header{background:#2563eb;color:#fff;padding:16px;text-align:center}
+.container{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px}
+.panel,.card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+label{display:block;margin-top:10px;font-weight:bold}
+select,input,button{width:100%;padding:8px;margin-top:4px}
+.gridwrap{display:flex;justify-content:center;align-items:center;height:520px;border:2px dashed #bbb}
+.grid{display:grid;width:700px;height:420px;border:2px solid #222;background:#fafafa}
+.item{display:flex;justify-content:center;align-items:center;border:2px solid #fff;color:#fff;font-size:22px;font-weight:bold}
+.item:nth-child(1){background:#2563eb}.item:nth-child(2){background:#16a34a}.item:nth-child(3){background:#ea580c}
+.item:nth-child(4){background:#dc2626}.item:nth-child(5){background:#7c3aed}.item:nth-child(6){background:#0891b2}
+.item:nth-child(7){background:#ca8a04}.item:nth-child(8){background:#db2777}.item:nth-child(9){background:#475569}
+pre{background:#111827;color:#d1fae5;padding:12px;white-space:pre-wrap;min-height:260px}
+</style>
+</head>
+<body>
+<header><h1>CSS Grid Playground</h1></header>
+<div class="container">
+<div class="panel">
+<label>Columns</label>
+<select id="cols">
+<option value="repeat(3,1fr)">repeat(3,1fr)</option>
+<option value="2fr 1fr 1fr">2fr 1fr 1fr</option>
+<option value="repeat(4,1fr)">repeat(4,1fr)</option>
+<option value="repeat(auto-fit,minmax(120px,1fr))">repeat(auto-fit,minmax(120px,1fr))</option>
+</select>
+<label>Rows</label>
+<select id="rows">
+<option value="auto auto auto">auto auto auto</option>
+<option value="1fr 1fr 1fr">1fr 1fr 1fr</option>
+<option value="120px 120px 120px">120px 120px 120px</option>
+</select>
+<label>Gap</label><input id="gap" type="range" min="0" max="40" value="10">
+<label>justify-items</label>
+<select id="ji"><option>stretch</option><option>start</option><option>center</option><option>end</option></select>
+<label>align-items</label>
+<select id="ai"><option>stretch</option><option>start</option><option>center</option><option>end</option></select>
+<button id="spanBtn">Toggle Span</button>
+<button id="areasBtn">Toggle Template Areas</button>
+<button id="resetBtn">Reset</button>
+</div>
+<div>
+<div class="card"><div class="gridwrap"><div id="grid" class="grid">
+<div class="item">1</div><div class="item">2</div><div class="item">3</div>
+<div class="item">4</div><div class="item">5</div><div class="item">6</div>
+<div class="item">7</div><div class="item">8</div><div class="item">9</div>
+</div></div></div>
+<div class="card"><h3>Generated CSS</h3><pre id="out"></pre></div>
+</div>
+</div>
+<script>
+const g=document.getElementById("grid");
+const out=document.getElementById("out");
+const cols=document.getElementById("cols");
+const rows=document.getElementById("rows");
+const gap=document.getElementById("gap");
+const ji=document.getElementById("ji");
+const ai=document.getElementById("ai");
+const spanBtn=document.getElementById("spanBtn");
+const areasBtn=document.getElementById("areasBtn");
+const resetBtn=document.getElementById("resetBtn");
+let span=false,areas=false;
+
+function renderCSS(){
+ let txt=".grid {\n";
+ txt+="  display: grid;\n";
+ txt+="  grid-template-columns: "+g.style.gridTemplateColumns+";\n";
+ txt+="  grid-template-rows: "+g.style.gridTemplateRows+";\n";
+ txt+="  gap: "+g.style.gap+";\n";
+ txt+="  justify-items: "+g.style.justifyItems+";\n";
+ txt+="  align-items: "+g.style.alignItems+";\n";
+ if(g.style.gridTemplateAreas) txt+="  grid-template-areas: "+g.style.gridTemplateAreas+";\n";
+ txt+="}\n";
+ Array.from(g.children).forEach((el,i)=>{
+   if(el.style.gridColumn||el.style.gridRow||el.style.gridArea){
+      txt+="\n.item:nth-child("+(i+1)+") {\n";
+      if(el.style.gridColumn) txt+="  grid-column: "+el.style.gridColumn+";\n";
+      if(el.style.gridRow) txt+="  grid-row: "+el.style.gridRow+";\n";
+      if(el.style.gridArea) txt+="  grid-area: "+el.style.gridArea+";\n";
+      txt+="}\n";
+   }
+ });
+ out.textContent=txt;
+}
+
+function apply(){
+ g.style.gridTemplateColumns=cols.value;
+ g.style.gridTemplateRows=rows.value;
+ g.style.gap=gap.value+"px";
+ g.style.justifyItems=ji.value;
+ g.style.alignItems=ai.value;
+ renderCSS();
+}
+
+cols.addEventListener("change",apply);
+rows.addEventListener("change",apply);
+gap.addEventListener("input",apply);
+ji.addEventListener("change",apply);
+ai.addEventListener("change",apply);
+
+spanBtn.addEventListener("click",()=>{
+ span=!span;
+ const a=g.children[0];
+ a.style.gridColumn=span?"1 / 3":"";
+ a.style.gridRow=span?"1 / 3":"";
+ renderCSS();
+});
+
+areasBtn.addEventListener("click",()=>{
+ areas=!areas;
+ Array.from(g.children).forEach(el=>el.style.gridArea="");
+ if(areas){
+   g.style.gridTemplateAreas='"a a b" "a a c" "d e f"';
+   ["a","b","c","d","e","f"].forEach((n,i)=>g.children[i].style.gridArea=n);
+ }else{
+   g.style.gridTemplateAreas="";
+ }
+ renderCSS();
+});
+
+resetBtn.addEventListener("click",()=>{
+ span=false;areas=false;
+ cols.selectedIndex=0;
+ rows.selectedIndex=0;
+ gap.value=10;
+ ji.selectedIndex=0;
+ ai.selectedIndex=0;
+ g.style.gridTemplateAreas="";
+ Array.from(g.children).forEach(el=>{
+   el.style.gridColumn="";
+   el.style.gridRow="";
+   el.style.gridArea="";
+ });
+ apply();
+});
+
+apply();
+</script>
+</body>
+</html>

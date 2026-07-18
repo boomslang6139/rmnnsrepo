@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello</title>
+    <style>
+        .tableOne.diss{
+           display: none;
+        }
+    </style>
+</head>
+<body>
+    <table border class="tableOne ">
+    <tr>
+        <th id="tar">S.no</th>
+        <th>Image</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td><img src="https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2026/Gaming_26/Fuji_Gaming_SingleImageCard_C-1._SY304_CB762596570_.jpg" alt="Random Img" width="200px" height="200px"></td>
+        <td>content</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td><img src="https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2026/BTS2026/Fuji_SingleImageCard_BTS_SH26_1x._SY304_CB788455970_.jpg" alt="Random Img" width="200px" height="200px"></td>
+        <td>content</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td><img src="https://images-na.ssl-images-amazon.com/images/G/01/AmazonExports/Events/2024/BAU2024Aug/Smartphone_1x._SY116_CB566164844_.jpg" alt="Random Img"></td>
+        <td>Content</td>
+    </tr>
+    </table><br><br>
+    <button  id="btn" onclick="dissTable()">Click Here!</button>
+
+
+    <script>
+        let tableElement = document.querySelector('.tableOne')
+        let btn = document.querySelector('#btn')
+
+        btn.addEventListener("click",()=>
+        tableElement.classList.toggle('diss')
+          )  
+
+    </script>
+
+    
+</body>
+</html>
