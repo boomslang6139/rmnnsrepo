@@ -1,0 +1,153 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#113338;
+
+    font-family:monospace;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+}
+
+.container{
+
+    width:90%;
+    max-width:1100px;
+
+    text-align:center;
+}
+
+h1{
+
+    color:#BFFF0F;
+
+    margin-bottom:40px;
+
+    font-size:42px;
+}
+
+#jokeAndImg{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:40px;
+
+    flex-wrap:wrap;
+}
+
+#chuckImg{
+
+    width:300px;
+
+    max-width:100%;
+
+    height:auto;
+}
+
+#jokeContainer{
+
+    width:500px;
+
+    min-height:220px;
+
+    border:2px solid #BFFF0F;
+
+    border-radius:12px;
+
+    padding:25px;
+
+    background:#184247;
+
+    color:#BFFF0F;
+
+    font-size:22px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    line-height:1.8;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+#jokeBtn{
+
+    margin-top:35px;
+
+    padding:14px 40px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#BFFF0F;
+
+    color:black;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+#jokeBtn:hover{
+
+    background:#93c300;
+
+    transform:translateY(-3px);
+}
+
+#jokeBtn:disabled{
+
+    background:gray;
+
+    cursor:not-allowed;
+
+    transform:none;
+}
+
+@media(max-width:768px){
+
+    h1{
+
+        font-size:32px;
+    }
+
+    #jokeContainer{
+
+        width:100%;
+
+        min-height:180px;
+
+        font-size:18px;
+    }
+
+    #chuckImg{
+
+        width:220px;
+    }
+}
